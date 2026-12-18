@@ -23,12 +23,14 @@ for i in range(1, 29):
     v_features.append(v)
 
 # Scale the amount
-from sklearn.preprocessing import StandardScaler
-scaler = StandardScaler()
-amount_scaled = scaler.fit_transform([[amount]])[0][0]
+scaler = joblib.load("models/amount_scaler.pkl")
+amount_scaled = scaler.transform(pd.DataFrame({"Amount": [amount]}))[0, 0]
 
 # Combine all features
-input_data = np.array([v_features + [amount_scaled]])
+input_data = pd.DataFrame(
+    [v_features + [amount_scaled]],
+    columns=[f"V{i}" for i in range(1, 29)] + ["Amount_scaled"]
+)
 
 # Predict button
 if st.button('🔍 Predict'):
